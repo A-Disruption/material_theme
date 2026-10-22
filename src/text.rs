@@ -14,14 +14,20 @@ macro_rules! role {
     ($(#[$meta:meta])* $name:ident => $field:ident) => {
         $(#[$meta])*
         pub fn $name(theme: &Theme) -> Style {
-            Style { color: Some(scheme_for(theme).$field) }
+            Style {
+                color: Some(scheme_for(theme).$field),
+                selection: None,
+            }
         }
     };
 }
 
 /// Inherits the surrounding text color.
 pub fn default(_theme: &Theme) -> Style {
-    Style { color: None }
+    Style {
+        color: None,
+        selection: None,
+    }
 }
 
 role!(/// Body text on a surface.
@@ -43,5 +49,6 @@ role!(/// Text on an inverted surface, e.g. a snackbar.
 pub fn disabled(theme: &Theme) -> Style {
     Style {
         color: Some(with_alpha(scheme_for(theme).on_surface, disabled::CONTENT)),
+        selection: None,
     }
 }

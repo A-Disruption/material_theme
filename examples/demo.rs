@@ -1,3 +1,4 @@
+use iced::Widget as _;
 use iced::widget::{
     Space, button, checkbox, column, container, pick_list, progress_bar, radio, row, rule,
     scrollable, slider, stack, text, text_input, toggler,
@@ -232,7 +233,7 @@ impl Demo {
             .on_change(Message::SeedColorPicked)
             .on_close(|| Message::ClosePicker)
             .style(m3_picker)
-            .into();
+            .boxed();
 
         let body = column![
             title,
@@ -253,7 +254,7 @@ impl Demo {
 
         let scrollable_body = scrollable(body).style(m3_scrollable::default);
 
-        stack![scrollable_body, picker].into()
+        stack![scrollable_body, picker].boxed()
     }
 
     fn color_roles_section(&self) -> Element<'_, Message> {
@@ -362,7 +363,7 @@ impl Demo {
             .spacing(8),
         ]
         .spacing(8)
-        .into()
+        .boxed()
     }
 
     fn buttons_section(&self) -> Element<'_, Message> {
@@ -389,7 +390,7 @@ impl Demo {
             .align_y(Center),
         ]
         .spacing(12)
-        .into()
+        .boxed()
     }
 
     fn inputs_section(&self) -> Element<'_, Message> {
@@ -457,7 +458,7 @@ impl Demo {
             progress_bar(0.0..=100.0, self.slider_value).style(m3_progress_bar::primary),
         ]
         .spacing(12)
-        .into()
+        .boxed()
     }
 
     fn cards_section(&self) -> Element<'_, Message> {
@@ -480,7 +481,7 @@ impl Demo {
             .spacing(16),
         ]
         .spacing(12)
-        .into()
+        .boxed()
     }
 
     fn theme(&self) -> Theme {
@@ -497,9 +498,9 @@ fn variant_chip<'a>(current: VariantChoice, variant: VariantChoice) -> Element<'
     let label = text(variant.label()).size(13);
     let b = button(label).on_press(Message::SelectVariant(variant));
     if current == variant {
-        b.style(m3_button::filled).into()
+        b.style(m3_button::filled).boxed()
     } else {
-        b.style(m3_button::outlined).into()
+        b.style(m3_button::outlined).boxed()
     }
 }
 
@@ -517,7 +518,7 @@ fn swatch<'a>(label: &'a str, color: Color, on_color: Color) -> Element<'a, Mess
     .padding(8)
     .width(Length::Fixed(140.0))
     .height(Length::Fixed(54.0))
-    .into()
+    .boxed()
 }
 
 fn to_u8(c: f32) -> u8 {
