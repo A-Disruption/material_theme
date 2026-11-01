@@ -1533,17 +1533,6 @@ dependencies = [
 
 [[package]]
 name = "material-colors"
-version = "0.4.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e226ffda362d5bc26bb8f730d637a0851eedfb05e35d92108c9d8b48d2e47941"
-dependencies = [
- "ahash",
- "indexmap",
- "serde",
-]
-
-[[package]]
-name = "material-colors"
 version = "0.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "57a5bf6a9d1cf6319a36cebc589b9a681a6b1c699e162f27c020877783579cc7"
@@ -1558,17 +1547,17 @@ name = "material_theme"
 version = "0.1.0"
 dependencies = [
  "iced",
- "material-colors 0.5.0",
+ "material-colors",
  "widgets",
 ]
 
 [[package]]
 name = "material_theme"
 version = "0.1.0"
-source = "git+https://github.com/A-Disruption/material_theme#1aefed5d1803fee364210b271b2b25051d1765d9"
+source = "git+https://github.com/A-Disruption/material_theme#5bad8aa32d0411bfc062c027675dcf3d4b335f21"
 dependencies = [
  "iced",
- "material-colors 0.4.2",
+ "material-colors",
 ]
 
 [[package]]
