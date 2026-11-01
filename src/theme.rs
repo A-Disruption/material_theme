@@ -2,7 +2,7 @@ use std::borrow::Cow;
 use std::collections::{HashMap, VecDeque};
 use std::sync::{Arc, LazyLock, RwLock};
 
-use material_colors::color::Argb;
+use material_colors::color::Rgb;
 use material_colors::dynamic_color::Variant as M3Variant;
 use material_colors::theme::ThemeBuilder;
 
@@ -132,7 +132,7 @@ impl MaterialTheme {
 }
 
 fn build_scheme(seed_argb: u32, mode: Mode, variant: Variant) -> MaterialScheme {
-    let m3_theme = ThemeBuilder::with_source(Argb::from_u32(seed_argb))
+    let m3_theme = ThemeBuilder::with_source(Rgb::from_u32(seed_argb))
         .variant(variant.to_m3())
         .build();
 

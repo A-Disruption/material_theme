@@ -1,5 +1,5 @@
 use iced::Color;
-use material_colors::{color::Argb, scheme::Scheme as M3Scheme};
+use material_colors::{color::Rgb, scheme::Scheme as M3Scheme};
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct MaterialScheme {
@@ -130,8 +130,8 @@ impl MaterialScheme {
     }
 }
 
-fn c(argb: Argb) -> Color {
-    Color::from_rgba8(argb.red, argb.green, argb.blue, argb.alpha as f32 / 255.0)
+fn c(rgb: Rgb) -> Color {
+    Color::from_rgb8(rgb.red, rgb.green, rgb.blue)
 }
 
 pub fn mix_alpha(base: Color, overlay: Color, alpha: f32) -> Color {
